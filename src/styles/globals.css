@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────────────── */
+:root {
+  --soc-bg: #0a0e17;
+  --soc-card: #0d1220;
+  --soc-card-hover: #111828;
+  --soc-border: #1a2540;
+  --soc-border-active: #00e5ff33;
+  --soc-cyan: #00e5ff;
+  --soc-cyan-dim: #00e5ff66;
+  --soc-green: #00ff88;
+  --soc-green-dim: #00ff8866;
+  --soc-red: #ff3366;
+  --soc-red-dim: #ff336666;
+  --soc-orange: #ff9933;
+  --soc-orange-dim: #ff993366;
+  --soc-yellow: #ffd700;
+  --soc-purple: #b266ff;
+  --soc-purple-dim: #b266ff66;
+  --soc-text: #e0e8f0;
+  --soc-text-dim: #7a8ba8;
+  --soc-text-muted: #4a5568;
+}
+
+/* ─── Base Reset ────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--soc-bg);
+  color: var(--soc-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--soc-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--soc-text-muted);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--soc-border) transparent;
+}
+
+/* ─── Animations ────────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px var(--soc-cyan)33; }
+  50% { box-shadow: 0 0 20px var(--soc-cyan)44; }
+}
+
+@keyframes dataFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ─── Interactive States ────────────────────────────────────────── */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+tr:hover {
+  background: var(--soc-card-hover) !important;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection {
+  background: var(--soc-cyan);
+  color: var(--soc-bg);
+}
